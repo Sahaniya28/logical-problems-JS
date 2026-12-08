@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>DOM PRACTICE</h1>
+    <h2 class="title" id="courseTitle">Frontend Development</h2>
+    <button onclick="changeText()">Click to Change</button>
+    <p class="item">HTML</p>
+    <p class="item">CSS</p>
+    <p class="item">React</p>
+    <button onclick="accessPara()">Update Items</button>
+    <h3>Hyderabad</h3>
+    <button onclick="checkH3()">checkH3</button>
+    <button onclick="CountItems">count Items</button>
+    <script>
+        function changeText(){  
+            let courseTitle=document.getElementById("courseTitle")
+            console.log(courseTitle)
+            courseTitle.innerText="Full Stack Python Development"
+            courseTitle.style.backgroundColor="lightgreen"
+        }
+        function accessPara(){
+            let paras=document.getElementsByClassName("item")
+            console.log(paras)
+            // console.log(paras[2])
+            paras[2].innerText="Java Script"
+            paras[1].style.color="Red"
+
+        }
+        function checkH3(){
+            let headings=document.getElementsByTagName("h3")
+            // console.log(headings)
+            headings[0].innerText="Mancherial"
+        }
+        function usingQuery(){
+            let allItems=document.querySelectorAll(".item")
+            console.log(allItems)
+
+        }
+    </script>
+    
+</body>
+</html>
