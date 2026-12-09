@@ -62,7 +62,7 @@
             background-color: pink;
             box-shadow: 0px 0px 10px black;
         }
-        .tr-table{
+        .tr-table-container{
             /* border: 1px solid black; */
             height: fit-content;
             margin: 20px;
@@ -72,6 +72,19 @@
             width: 100%;
             background-color: pink;
             
+        }
+
+        .addbtn{
+          border: none;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background-color: lightblue;
+          transition: all 0.5s;
+
+        }
+        .addbtn:hover{
+          background-color: rgb(39, 101, 155);
         }
         
     </style>
@@ -86,20 +99,27 @@
         <div class="inputs-container">
             <div class="input-group">
   
-  <input type="date" class="form-control" placeholder="" aria-label="Username" aria-describedby="basic-addon1">
+  <input type="date" class="form-control" placeholder="" aria-label="Username" aria-describedby="basic-addon1" id="date-input">
 </div>
 <div class="input-group">
   
-  <input type="number" class="form-control" placeholder="Amount" aria-label="Username" aria-describedby="basic-addon1">
+  <input type="number" class="form-control" placeholder="Enter the Amount" aria-label="Username" aria-describedby="basic-addon1" id="amount-input">
 </div>
 <div class="input-group" id="tr">
   
-  <select id="select-tr" id="">
+  <select id="select-tr" name="" id="">
     <option value="">Select Transaction Type</option>
-    <option value="income">Income</option>
-    <option value="income">Expense</option>
+    <option class="tr-type" value="income">Income</option>
+    <option class="tr-type" value="income">Expense</option>
 
   </select>
+</div>
+<div class="addbtn-container">
+  <button onclick="addRow()" class="addbtn">
+    <h4>+</h4>
+  </button>
+  
+
 </div>
 
         </div>
@@ -108,7 +128,7 @@
   <div class="card-body">
     <h4 class="card-title">Total Income</h4>
     
-    <h3 class="card-text"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+    <h3 class="card-text" id="ti"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
   <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
 </svg>0</h3>
     
@@ -118,7 +138,7 @@
   <div class="card-body">
     <h4 class="card-title"> Total Expense</h4>
     
-    <h3 class="card-text"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+    <h3 class="card-text" id="te"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
   <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
 </svg>0</h3>
     
@@ -128,7 +148,7 @@
   <div class="card-body">
     <h4 class="card-title">Total Balance</h4>
     
-    <h3 class="card-text"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+    <h3 class="card-text" id="tb"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
   <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
 </svg>0</h3>
     
@@ -137,8 +157,8 @@
 </div>
 
 
-<div class="tr-table">
-    <table border="2">
+<div class="tr-table-container">
+    <table id="tr-table" border="2">
   
     <thead>
         <tr>
@@ -162,5 +182,46 @@
 
 
     </div>
+    <script>
+        let transactionTable=document.getElementById("tr-table")
+
+        function addRow(){
+          let dateInput=document.getElementById("date-input").value
+          let amountInput=document.getElementById("amount-input").value
+          let transactionType=document.getElementsByClassName("tr-type")
+
+          console.log(dateInput,amountInput,transactionType[0].value)
+
+          let row=document.createElement("tr")
+
+          let dateCell=document.createElement("td")
+          dateCell.innerText=dateInput
+
+          let amountCell=document.createElement("td")
+          amountCell.innerText=amountInput
+
+          let trCell=document.createElement("td")
+          trCell.innerText=transactionType
+
+          let actionCell=document.createElement("td") 
+          let deleteBtn=document.createElement("button")
+          deleteBtn.innerText="Delete"
+          actionCell.appendChild(deleteBtn)
+
+          row.appendChild(dateCell)
+          row.appendChild(amountCell)
+          row.appendChild(trCell)
+          row.appendChild(actionCell)
+
+          transactionTable .appendChild(row)
+
+        }
+
+        
+
+
+
+
+    </script>
 </body>
 </html>
