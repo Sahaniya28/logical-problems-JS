@@ -107,10 +107,10 @@
 </div>
 <div class="input-group" id="tr">
   
-  <select id="select-tr" name="" id="">
+  <select id="select-tr" name="" id="" class="tr-type">
     <option value="">Select Transaction Type</option>
-    <option class="tr-type" value="income">Income</option>
-    <option class="tr-type" value="income">Expense</option>
+    <option  value="income">Income</option>
+    <option  value="expense">expense</option>
 
   </select>
 </div>
@@ -128,9 +128,9 @@
   <div class="card-body">
     <h4 class="card-title">Total Income</h4>
     
-    <h3 class="card-text" id="ti"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+    <h3 class="card-text" ><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
   <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
-</svg>0</h3>
+</svg><span id="ti">0</span></h3>
     
   </div>
 </div>
@@ -138,9 +138,9 @@
   <div class="card-body">
     <h4 class="card-title"> Total Expense</h4>
     
-    <h3 class="card-text" id="te"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+    <h3 class="card-text" ><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
   <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
-</svg>0</h3>
+</svg><span id="te">0</span></h3>
     
   </div>
 </div>
@@ -148,9 +148,9 @@
   <div class="card-body">
     <h4 class="card-title">Total Balance</h4>
     
-    <h3 class="card-text" id="tb"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+    <h3 class="card-text" ><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
   <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
-</svg>0</h3>
+</svg><span id="tb">0</span></h3>
     
   </div>
 </div>
@@ -190,7 +190,7 @@
           let amountInput=document.getElementById("amount-input").value
           let transactionType=document.getElementsByClassName("tr-type")
 
-          console.log(dateInput,amountInput,transactionType[0].value)
+          console.log(transactionType[0].value)
 
           let row=document.createElement("tr")
 
@@ -201,11 +201,12 @@
           amountCell.innerText=amountInput
 
           let trCell=document.createElement("td")
-          trCell.innerText=transactionType
+          trCell.innerText=transactionType[0].value
 
           let actionCell=document.createElement("td") 
           let deleteBtn=document.createElement("button")
           deleteBtn.innerText="Delete"
+          deleteBtn.onclick=()=>deleteRow(row)
           actionCell.appendChild(deleteBtn)
 
           row.appendChild(dateCell)
@@ -215,7 +216,56 @@
 
           transactionTable .appendChild(row)
 
+          let totalIncome=document.getElementById("ti").innerText 
+          let totalExpense=document.getElementById("te").innerText
+          let totalBalance=document.getElementById("tb").innerText
+
+          // console.log(totalIncome,totalExpense,totalBalance)
+
+          if(transactionType[0].value=="income"){
+            if(totalIncome==0){
+              document.getElementById("ti").innerText= parseInt(totalIncome) + parseInt(amountInput)
+            }else{
+              // console.log(totalIncome)
+              document.getElementById("ti").innerText= parseInt(totalIncome) + parseInt(amountInput)
+
+            }
+
+            if(totalBalance==0){
+              document.getElementById("tb").innerText= parseInt(totalBalance) + parseInt(amountInput)
+
+            }else{
+              document.getElementById("tb").innerText= parseInt(totalBalance) + parseInt(amountInput)
+            }
+          }else if(transactionType[0].value=='expense'){
+            if(totalExpense==0){
+              document.getElementById("te").innerText= parseInt(totalExpense) + parseInt(amountInput)
+            }else{
+              // console.log(totalIncome)
+              document.getElementById("te").innerText= parseInt(totalExpense) + parseInt(amountInput)
+
+            }
+
+            if(totalBalance==0){
+              document.getElementById("tb").innerText= parseInt(totalBalance) - parseInt(amountInput)
+
+            }else{
+              document.getElementById("tb").innerText= parseInt(totalBalance) - parseInt(amountInput)
+            }
+
+          }
+
         }
+
+        function deleteRow(row){
+          console.log("deleterow called")
+
+          row.remove()
+        }
+
+
+
+
 
         
 
